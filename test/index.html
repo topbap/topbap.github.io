@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>컷앤조인 시험에 초대해요</title>
+<meta name="description" content="버튼 세 개만 차례로 누르면 게임을 먼저 해 볼 수 있어요. 안드로이드 폰이 필요해요.">
+<meta property="og:title" content="컷앤조인 시험에 초대해요">
+<meta property="og:description" content="버튼 세 개만 차례로 누르면 게임을 먼저 해 볼 수 있어요. 안드로이드 폰이 필요해요.">
+<meta property="og:image" content="https://topbap.github.io/test/share.jpg">
+<meta property="og:url" content="https://topbap.github.io/test/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#241733">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Bench";src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--night:#241733;--wood:#dfa75f;--wood-lit:#f3c884;--front:#7d412b;--plank:#3b2225;--groove:#2a161b;--cream:#fff3d6;--coral:#ff6a5e;--ink:#2a1420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plank);color:var(--cream);font:500 1.0625rem/1.65 "Bench",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--wood-lit)}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+
+.hero{background:linear-gradient(var(--night) 86.4%,#2a1a2e 86.4% 87.2%,#ffe0a0 87.2% 88.8%,#d9a05a 88.8% 94.4%,#2a1a2e 94.4% 95.2%,#8a4f2c 95.2%)}
+.hero img{width:100%;max-width:1024px;height:auto;margin:0 auto}
+.bench{background:linear-gradient(90deg,#0000 calc(50% - 540px),var(--plank) calc(50% - 500px) calc(50% + 500px),#0000 calc(50% + 540px)),repeating-linear-gradient(var(--plank) 0 148px,var(--groove) 148px 152px);border-top:10px solid #8a4f2c;box-shadow:inset 0 4px 0 #2a1a2e}
+.wrap{max-width:1000px;margin:0 auto;padding:36px 20px 64px}
+
+.intro{max-width:34em}
+.intro h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.25;font-weight:900;letter-spacing:-.02em}
+.intro p{margin-top:12px}
+
+.notice{margin-top:24px;padding:18px 20px;background:var(--cream);color:var(--ink);border-left:10px solid var(--coral)}
+.notice strong{display:block;font-weight:800}
+.notice a{display:inline-block;margin-top:10px;padding:10px 18px;background:var(--ink);color:var(--cream);font-weight:800;text-decoration:none}
+[hidden]{display:none!important}
+
+.work{display:grid;gap:28px;margin-top:32px}
+.picture{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin:0 -20px;padding:10px 20px;background:var(--plank);border-bottom:4px solid var(--groove)}
+.picture svg{width:104px;height:auto;overflow:visible}
+.picture p{font-weight:800;line-height:1.4}
+.slot{fill:#170c14;stroke:#a56e3f;stroke-width:5;stroke-linejoin:round}
+.cut{stroke:#6b4732;stroke-width:2;stroke-dasharray:5 6;fill:none}
+.piece{stroke:var(--ink);stroke-width:4;stroke-linejoin:round;visibility:hidden}
+.piece.in{visibility:visible}
+.piece.drop{animation:drop .5s cubic-bezier(.3,1.4,.5,1)}
+.bird{opacity:0}
+.done .bird{opacity:1}
+.done .glow{opacity:1}
+.glow{opacity:0;fill:none;stroke:#ffd56b;stroke-width:14;stroke-linejoin:round;filter:blur(7px)}
+@keyframes drop{from{transform:translate(46px,-60px) rotate(16deg)}}
+.piece{transform-box:fill-box;transform-origin:center}
+
+.steps{list-style:none;display:grid;gap:30px}
+.steps h2{font-size:1.3rem;font-weight:900;line-height:1.35}
+.steps p{margin-top:6px}
+.go{display:flex;align-items:center;gap:14px;margin-top:14px;padding:5px;min-height:76px;background:var(--ink);text-decoration:none;color:var(--ink);--c:14px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.go span{display:flex;align-items:center;gap:16px;flex:1;min-height:66px;padding:8px 20px;background:linear-gradient(var(--wood-lit) 0 5px,var(--wood) 5px calc(100% - 7px),#b97b3e calc(100% - 7px));font-size:1.25rem;font-weight:900;--c:11px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.go svg{width:46px;height:42px;flex:none}
+.go:hover span{background:var(--wood-lit)}
+.go:active span{transform:translateY(2px)}
+.go:focus-visible{outline:none;background:#fff}
+.go:focus-visible span{background:var(--cream)}
+.pressed{margin-left:auto;font-size:.95rem;font-weight:700;font-style:normal;visibility:hidden}
+.was .pressed{visibility:visible}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.section{margin-top:56px}
+.section>h2{font-size:1.45rem;font-weight:900;line-height:1.35}
+.ask{max-width:38em}
+.ask ul{margin-top:12px;padding-left:1.2em}
+.ask li{margin-top:8px}
+.ask li::marker{color:var(--coral)}
+.look{display:grid;gap:20px;margin-top:18px}
+.film{position:relative;display:block;border:6px solid var(--front);align-self:start}
+.film img{width:100%;height:auto}
+.film b{position:absolute;left:0;bottom:0;padding:10px 18px;background:var(--ink);color:var(--cream);font-weight:800}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shots img{width:100%;height:auto;border:4px solid var(--front)}
+details{border-top:3px solid var(--groove);padding:14px 0;max-width:42em}
+.help details:first-of-type{margin-top:14px}
+summary{cursor:pointer;font-weight:800;font-size:1.1rem}
+details p{margin-top:8px}
+footer{margin-top:56px;font-size:1rem}
+
+@media (min-width:860px){
+ .wrap{padding-top:52px}
+ .work{grid-template-columns:360px 1fr;gap:64px;align-items:start}
+ .hero img{-webkit-mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000)}
+ .picture{display:block;top:32px;margin:0;padding:0;border:0;text-align:center}
+ .picture svg{width:340px}
+ .picture p{margin-top:10px}
+ .look{grid-template-columns:1.35fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.piece.drop{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="hero.webp" width="1024" height="500" alt="컷앤조인. 빨간 머리띠를 한 용사가 큰 톱으로 나무 그림을 자르는 장면"></header>
+<div class="bench"><main class="wrap">
+
+<div class="intro">
+<h1>컷앤조인을 먼저 해 보세요</h1>
+<p>나무를 잘라 그림을 맞추고 몬스터를 물리치는 퍼즐 게임이에요. 정식으로 내기 전에 함께 해 볼 분을 찾고 있어요. 아래 버튼 세 개를 차례로 누르면 돼요.</p>
+</div>
+
+<div class="notice" id="inapp" hidden><strong>크롬이나 인터넷 앱에서 열어 주세요</strong>지금 화면에서는 구글 로그인이 안 될 수 있어요.<br><a id="outside" href="#">브라우저로 열기</a></div>
+<div class="notice" id="ios" hidden><strong>안드로이드 폰이 필요해요</strong>아이폰과 아이패드에서는 아직 할 수 없어요. 안드로이드 폰에서 이 페이지를 열어 주세요.</div>
+
+<div class="work" id="work">
+<div class="picture">
+<svg viewBox="-10 -6 260 212" role="img" aria-label="버튼을 누를 때마다 나무 조각이 맞춰지는 새집 그림">
+<path class="glow" d="M120 8 232 92H202V196H38V92H8Z"/>
+<path class="slot" d="M120 8 232 92H202V196H38V92H8Z"/>
+<path class="cut" d="M38 92H202M146 92 94 196"/>
+<path class="piece" id="p1" fill="#fff3d6" d="M38 92H146L94 196H38Z"/>
+<path class="piece" id="p2" fill="#c9713f" d="M146 92H202V196H94Z"/>
+<path class="piece" id="p3" fill="#3f9c8c" d="M120 8 232 92H8Z"/>
+<g class="bird"><circle cx="120" cy="142" r="30" fill="#1c0f18" stroke="#2a1420" stroke-width="4"/>
+<g shape-rendering="crispEdges"><path fill="#5fb4e6" d="M106 128h24v4h4v28h-32v-28h4z"/><path fill="#fff" d="M106 148h20v12h-20z"/><path fill="#1c0f18" d="M108 136h5v6h-5zM121 136h5v6h-5z"/><path fill="#ffb53d" d="M114 142h6v5h-6z"/></g></g>
+</svg>
+<p id="say" aria-live="polite">버튼을 누를 때마다 조각이 맞춰져요.</p>
+</div>
+
+<ol class="steps">
+<li><h2>1. 그룹에 가입해요</h2>
+<p>플레이 스토어에서 쓰는 구글 계정으로 들어가 "그룹 참여"를 눌러 주세요.</p>
+<a class="go" data-n="1" target="_blank" rel="noopener" href="https://groups.google.com/g/cutandjoin-testers"><span><svg viewBox="30 84 124 120" aria-hidden="true"><path fill="#fff3d6" stroke="#2a1420" stroke-width="8" stroke-linejoin="round" d="M38 92H146L94 196H38Z"/></svg>그룹 가입하기<em class="pressed">눌렀어요</em></span></a></li>
+<li><h2>2. 테스터가 돼요</h2>
+<p>같은 계정으로 열고 "테스터 되기"를 눌러 주세요. 영어로 나오면 "Become a tester"예요.</p>
+<a class="go" data-n="2" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/io.github.topbap.cutandjoin"><span><svg viewBox="86 84 124 120" aria-hidden="true"><path fill="#c9713f" stroke="#2a1420" stroke-width="8" stroke-linejoin="round" d="M146 92H202V196H94Z"/></svg>테스터 되기<em class="pressed">눌렀어요</em></span></a></li>
+<li><h2>3. 게임을 설치해요</h2>
+<p>용량이 162MB라서 와이파이로 받으면 좋아요.</p>
+<a class="go" data-n="3" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=io.github.topbap.cutandjoin"><span><svg viewBox="0 0 240 100" aria-hidden="true"><path fill="#3f9c8c" stroke="#2a1420" stroke-width="12" stroke-linejoin="round" d="M120 10 226 90H14Z"/></svg>게임 설치하기<em class="pressed">눌렀어요</em></span></a></li>
+</ol>
+</div>
+
+<section class="section ask">
+<h2>14일만 함께해 주세요</h2>
+<ul>
+<li>14일 동안 게임을 지우지 말고, 생각날 때 한 판씩 해 주세요. 12명이 14일을 이어서 함께해야 정식 출시를 신청할 수 있어요.</li>
+<li>광고는 보기만 하고, 눌러서 들어가지는 말아 주세요.</li>
+<li>막힌 판이나 이상한 곳이 있으면 <a href="mailto:ccc4804@gmail.com?subject=%EC%BB%B7%EC%95%A4%EC%A1%B0%EC%9D%B8%20%EC%9D%98%EA%B2%AC">ccc4804@gmail.com</a>으로 알려 주세요. 짧은 한마디도 큰 도움이 돼요.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>이런 게임이에요</h2>
+<div class="look">
+<a class="film" href="https://youtu.be/1FzBv2fjZfg" target="_blank" rel="noopener"><img src="film.webp" width="960" height="540" loading="lazy" alt=""><b>30초 영상 보기</b></a>
+<div class="shots">
+<img src="shot1.webp" width="400" height="711" loading="lazy" alt="톱으로 나무를 자르는 화면">
+<img src="shot2.webp" width="400" height="711" loading="lazy" alt="자른 조각을 새 모양 빈자리에 맞추는 화면">
+<img src="shot3.webp" width="400" height="711" loading="lazy" alt="구해 준 친구들이 모닥불에 모인 첫 화면">
+</div>
+</div>
+</section>
+
+<section class="section help">
+<h2>잘 안 되나요?</h2>
+<details><summary>페이지를 찾을 수 없다고 나와요</summary><p>계정이 서로 다르면 그럴 수 있어요. 플레이 스토어 앱의 오른쪽 위 동그란 사진을 누르면 지금 쓰는 계정이 보여요. 1번과 2번도 그 계정으로 해 주세요. 방금 가입했다면 조금 뒤에 다시 열어 보세요.</p></details>
+<details><summary>구글 로그인이 안 돼요</summary><p>카카오톡 같은 앱 안에서 열면 로그인이 막힐 수 있어요. 크롬을 열고 주소 칸에 topbap.github.io/test 를 넣어 주세요.</p></details>
+<details><summary>아이폰에서도 할 수 있나요?</summary><p>아직 안드로이드 폰과 태블릿에서만 할 수 있어요.</p></details>
+<details><summary>돈이 드나요?</summary><p>아니요. 돈을 내고 사는 것이 없는 게임이에요. 11번 스테이지부터 광고가 나와요.</p></details>
+<details><summary>가입하면 제 메일이 보이나요?</summary><p>그룹의 회원 목록은 만든 사람만 볼 수 있어요. 시험이 끝나면 그룹에서 나가도 돼요.</p></details>
+</section>
+
+<footer>톱밥공방이 만들어요. <a href="../privacy/">개인정보처리방침</a></footer>
+</main></div>
+<script>
+(function(){
+ var say=document.getElementById('say'),work=document.getElementById('work'),key='cutandjoin-test-steps',
+ words=['버튼을 누를 때마다 조각이 맞춰져요.','한 조각 맞췄어요. 두 조각 남았어요.','두 조각 맞췄어요. 한 조각 남았어요.','새집이 완성됐어요! 게임에서 만나요.'],on={};
+ try{on=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ function show(n){
+  var count=0;
+  document.querySelectorAll('.go').forEach(function(a){
+   var k=a.dataset.n,p=document.getElementById('p'+k);
+   if(!on[k])return;
+   count++;a.classList.add('was');p.classList.add('in');
+   if(k===n)p.classList.add('drop');
+  });
+  say.textContent=words[count];work.classList.toggle('done',count===3);
+ }
+ document.querySelectorAll('.go').forEach(function(a){a.addEventListener('click',function(){
+  var k=a.dataset.n,first=!on[k];on[k]=1;
+  try{localStorage.setItem(key,JSON.stringify(on))}catch(e){}
+  show(first?k:null);
+ })});
+ show(null);
+ var ua=navigator.userAgent,here=location.href.split('#')[0];
+ if(/iPhone|iPad|iPod/.test(ua))document.getElementById('ios').hidden=false;
+ else if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)/i.test(ua)){
+  document.getElementById('inapp').hidden=false;
+  document.getElementById('outside').href=/KAKAOTALK/i.test(ua)?'kakaotalk://web/openExternal?url='+encodeURIComponent(here)
+   :'intent://'+here.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+ }
+})();
+</script>
+</body>
+</html>

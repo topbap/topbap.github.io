@@ -1,0 +1,1 @@
+font.woff2: Noto Sans KR (subset), SIL Open Font License 1.1, https://openfontlicense.org
